@@ -4,11 +4,7 @@ public class UserDatabase {
 
     private static final String DB_FILE = "users.txt";
 
-    /**
-     * Checks if a user with the given username exists in the database.
-     * @param username The username to check.
-     * @return true if the user exists, false otherwise.
-     */
+    
     public boolean userExists(String username) {
         try (BufferedReader reader = new BufferedReader(new FileReader(DB_FILE))) {
             String line;
@@ -19,7 +15,7 @@ public class UserDatabase {
                 }
             }
         } catch (FileNotFoundException e) {
-            // File not found means no users are registered yet, which is fine.
+            
             return false;
         } catch (IOException e) {
             System.err.println("خطأ في قراءة الملف: " + e.getMessage());
@@ -27,12 +23,7 @@ public class UserDatabase {
         return false;
     }
 
-    /**
-     * Registers a new user after validating username and password.
-     * @param username The new user's username.
-     * @param password The new user's plain text password.
-     * @return true if registration is successful, false otherwise.
-     */
+    
     public boolean registerUser(String username, String password) {
 
         if (!Validator.isValidUsername(username)) {
@@ -51,7 +42,7 @@ public class UserDatabase {
             return false;
         }
 
-        // IMPROVEMENT: Generate salt and hash the password with salt
+        
         String salt = PasswordHasher.generateSalt();
         String passwordHash = PasswordHasher.hashPassword(password, salt);
 
@@ -71,12 +62,7 @@ public class UserDatabase {
         }
     }
 
-    /**
-     * Logs in a user by verifying the password against the stored hash and salt.
-     * @param username The username.
-     * @param password The plain text password.
-     * @return true if login is successful, false otherwise.
-     */
+    
     public boolean login(String username, String password) {
         try (BufferedReader reader = new BufferedReader(new FileReader(DB_FILE))) {
             String line;
@@ -84,12 +70,12 @@ public class UserDatabase {
                 User user = User.fromString(line);
 
                 if (user != null && user.getUsername().equals(username)) {
-                    // IMPROVEMENT: Verify password using stored hash and salt
+                    
                     return PasswordHasher.verifyPassword(password, user.getPasswordHash(), user.getSalt());
                 }
             }
         } catch (FileNotFoundException e) {
-            // No users file, so no users registered
+            
             System.out.println("❌ لا يوجد مستخدمين مسجلين. يرجى التسجيل أولاً.");
         } catch (IOException e) {
             System.err.println("❌ خطأ أثناء القراءة!");
@@ -98,9 +84,7 @@ public class UserDatabase {
         return false;
     }
 
-    /**
-     * Lists all registered usernames.
-     */
+    
     public void listUsers() {
         System.out.println("\n📋 قائمة المستخدمين:");
         System.out.println("─────────────────────────────");

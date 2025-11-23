@@ -2,7 +2,7 @@ import java.util.Scanner;
 
 public class LoginSystem {
 
-    // Use a static final instance for the database and scanner for better resource management
+    
     private static final UserDatabase database = new UserDatabase();
     private static final Scanner scanner = new Scanner(System.in);
 

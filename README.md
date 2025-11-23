@@ -53,8 +53,4 @@ Ensure you have the **Java Development Kit (JDK)** installed on your system.
    java LoginSystem
    ```
 
----
 
-## 👨‍💻 Developer
-
-This project was developed by **Amin** as a simple model to demonstrate proficiency in Java fundamentals and security concepts.

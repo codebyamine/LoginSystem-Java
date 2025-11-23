@@ -3,7 +3,7 @@ import java.util.regex.Pattern;
 public class User {
     private String username;
     private String passwordHash;
-    private String salt; // Added salt field
+    private String salt; 
 
     public User(String username, String passwordHash, String salt) {
         this.username = username;
@@ -25,13 +25,13 @@ public class User {
 
     @Override
     public String toString() {
-        // Format: username:passwordHash:salt
+        
         return username + ":" + passwordHash + ":" + salt;
     }
 
     public static User fromString(String line) {
         String[] parts = line.split(":");
-        // Expecting 3 parts now: username, passwordHash, salt
+        
         if (parts.length == 3) {
             return new User(parts[0], parts[1], parts[2]);
         }

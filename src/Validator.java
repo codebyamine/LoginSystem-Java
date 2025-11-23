@@ -4,7 +4,7 @@ public class Validator {
 
     private static final int MIN_USERNAME_LENGTH = 3;
     private static final int MAX_USERNAME_LENGTH = 20;
-    private static final int MIN_PASSWORD_LENGTH = 8; // Increased minimum length for better security
+    private static final int MIN_PASSWORD_LENGTH = 8; 
 
     public static boolean isValidUsername(String username) {
         if (username == null || username.trim().isEmpty()) return false;
@@ -12,7 +12,7 @@ public class Validator {
         int len = username.length();
         if (len < MIN_USERNAME_LENGTH || len > MAX_USERNAME_LENGTH) return false;
 
-        // Allows letters, numbers, and underscore
+        
         return Pattern.matches("^[a-zA-Z0-9_]+$", username);
     }
 
@@ -21,10 +21,10 @@ public class Validator {
 
         if (password.length() < MIN_PASSWORD_LENGTH) return false;
 
-        // Enforce complexity: at least one uppercase, one lowercase, one digit, and one special character
+        
         boolean hasUpper = false, hasLower = false, hasDigit = false, hasSpecial = false;
 
-        // Regex for special characters: [^a-zA-Z0-9\s]
+        
         Pattern specialCharPattern = Pattern.compile("[^a-zA-Z0-9\\s]");
 
         for (char c : password.toCharArray()) {

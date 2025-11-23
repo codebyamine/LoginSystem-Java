@@ -1,0 +1,24 @@
+# Compiled class file
+*.class
+
+# Log file
+*.log
+
+# Package Files #
+*.jar
+*.war
+*.ear
+
+# Virtual machine error logs, etc
+hs_err_pid*
+
+# Users database file
+users.txt
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+out/
+/bin/
+/target/

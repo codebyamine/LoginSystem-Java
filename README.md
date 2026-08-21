@@ -1,56 +1,63 @@
-# Java Login System
+# LoginSystem-Java
 
-![Java Login System Logo](https://files.manuscdn.com/user_upload_by_module/session_file/310419663028889910/KpLcaAWAzvUiLfeg.png)
+A command-line authentication application built with **Java** to practise object-oriented design, input validation, local persistence, and password hashing.
 
-A simple and secure command-line login system written in **Java**. This project demonstrates Object-Oriented Programming (OOP) fundamentals and essential security practices for console applications.
+## Features
 
----
+- User registration and login through an interactive command-line interface.
+- Password hashing with SHA-256 and a per-user salt before local storage.
+- Username and password validation with clear error messages.
+- Separation of responsibilities across model, validation, hashing, database, and application classes.
+- Local text-file persistence for learning purposes.
 
-## ✨ Key Features
+## Technology focus
 
-- **Enhanced Security**: Passwords are encrypted using **SHA-256** with a unique **Salt**, which significantly protects against Rainbow Table Attacks.
-- **Strict Validation**: Robust validation rules are applied to both username and password to ensure account security.
-- **Clear Structure**: Application logic is separated into distinct classes (`User`, `Validator`, `PasswordHasher`, `UserDatabase`) for better maintainability and scalability.
-- **Simple Storage**: User data (hashed and salted) is stored in a plain text file (`users.txt`).
-- **Command-Line Interface (CLI)**: An interactive menu system for registration, login, and user listing.
+| Area | Implementation |
+| --- | --- |
+| Language | Java |
+| Design | Object-oriented programming |
+| Security exercise | SHA-256 with salt |
+| Persistence | Local text file |
+| Interface | Command-line interaction |
 
----
+## Project structure
 
-## 📁 Project Structure
-
+```text
+src/
+├── LoginSystem.java    # Application entry point and command-line flow
+├── User.java           # User model
+├── UserDatabase.java   # Local persistence and lookup
+├── PasswordHasher.java # Salted password hashing
+└── Validator.java      # Input validation rules
 ```
-LoginSystem-Java/
-├── src/
-│   ├── User.java           # Represents the User object (Username, Password Hash, Salt)
-│   ├── Validator.java      # Handles validation for username and password
-│   ├── PasswordHasher.java # Generates salt and handles password hashing/verification
-│   ├── UserDatabase.java   # Manages read/write operations to the database file (users.txt)
-│   └── LoginSystem.java    # Main class containing the user interface and menu
-└── README.md
+
+## Run locally
+
+### Prerequisites
+
+- JDK 17 or newer
+- A terminal
+
+### Compile and run
+
+```bash
+git clone https://github.com/codebyamine/LoginSystem-Java.git
+cd LoginSystem-Java
+mkdir -p out
+javac -d out src/*.java
+java -cp out LoginSystem
 ```
 
----
+On Windows PowerShell, the same Java commands work with the JDK installed and available on `PATH`.
 
-## ▶️ How to Run
+## Learning objectives
 
-Ensure you have the **Java Development Kit (JDK)** installed on your system.
+This project was created to strengthen my understanding of classes, encapsulation, separation of concerns, validation, file I/O, and the difference between storing a password and storing a password hash. It is an educational project rather than a production identity-management system.
 
-1. **Navigate to the source code directory:**
+## Security note
 
-   ```bash
-   cd src
-   ```
+The application is intentionally local and educational. Production authentication should use a modern password-hashing algorithm such as Argon2id, bcrypt, or scrypt, together with secure session management, a database, rate limiting, and secret management.
 
-2. **Compile the project files:**
+## Author
 
-   ```bash
-   javac *.java
-   ```
-
-3. **Run the application:**
-
-   ```bash
-   java LoginSystem
-   ```
-
-
+**Amine Ghanjfa** — [GitHub](https://github.com/codebyamine) · [LinkedIn](https://www.linkedin.com/in/amine-ghanjfa-82a33833b/)
